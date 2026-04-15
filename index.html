@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Recurso didáctico interactivo - Medidas Preventivas para la Reducción del Riesgo. T.S. en Coordinación en Emergencias y Protección Civil.">
+    <title>Medidas Preventivas para la Reducción del Riesgo | T.S. Coordinación en Emergencias y Protección Civil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS CUSTOM PROPERTIES ===== */
+        :root {
+            --orange-50: #FFF7ED;
+            --orange-100: #FFEDD5;
+            --orange-200: #FED7AA;
+            --orange-300: #FDBA74;
+            --orange-400: #FB923C;
+            --orange-500: #F97316;
+            --orange-600: #EA580C;
+            --orange-700: #C2410C;
+            --orange-800: #9A3412;
+            --orange-900: #7C2D12;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
+            color: var(--gray-800);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--gray-100); }
+        ::-webkit-scrollbar-thumb { background: var(--orange-300); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--orange-500); }
+
+        /* ===== HERO HEADER ===== */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, var(--orange-500) 0%, var(--orange-600) 40%, var(--orange-700) 100%);
+            color: var(--white);
+            padding: 3rem 2rem 4rem;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-badge svg { width: 16px; height: 16px; }
+        .hero h1 {
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 0.8s ease 0.1s both;
+        }
+        .hero h1 small {
+            display: block;
+            font-size: 0.55em;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-top: 0.4rem;
+        }
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            font-weight: 400;
+            opacity: 0.92;
+            max-width: 650px;
+            margin: 1rem auto 1.5rem;
+            animation: fadeInDown 0.8s ease 0.2s both;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .hero-stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+        /* Decorative shapes */
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+        }
+        .hero-shape-1 { width: 300px; height: 300px; top: -100px; right: -80px; }
+        .hero-shape-2 { width: 200px; height: 200px; bottom: -60px; left: -40px; }
+        .hero-shape-3 { width: 120px; height: 120px; top: 50%; left: 10%; }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 0;
+        }
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--orange-400), var(--orange-600));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-container {
+            position: sticky;
+            top: 4px;
+            z-index: 999;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--gray-200);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav-container::-webkit-scrollbar { height: 0; }
+        .nav-inner {
+            display: flex;
+            gap: 4px;
+            padding: 8px 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-width: max-content;
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border: none;
+            background: transparent;
+            color: var(--gray-500);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        .nav-btn:hover { background: var(--orange-50); color: var(--orange-600); }
+        .nav-btn.active {
+            background: var(--orange-500);
+            color: var(--white);
+            font-weight: 600;
+        }
+        .nav-btn .nav-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--gray-600);
+            transition: var(--transition);
+        }
+        .nav-btn.active .nav-num {
+            background: rgba(255,255,255,0.3);
+            color: var(--white);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--orange-500);
+        }
+        .section-number {
+            flex-shrink: 0;
+            width: 48px; height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 800;
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 12px rgba(249,115,22,0.3);
+        }
+        .section-title {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1.3;
+        }
+        .section-title span {
+            color: var(--orange-600);
+        }
+
+        /* ===== CARDS ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            border-color: var(--orange-300);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--orange-400), var(--orange-600));
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .card:hover::before { opacity: 1; }
+        .card-icon {
+            width: 44px; height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--orange-50);
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        .card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+        .card p, .card ul {
+            font-size: 0.88rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+        .card ul {
+            padding-left: 1.2rem;
+        }
+        .card ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* ===== HIGHLIGHT BOX ===== */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--orange-50), var(--orange-100));
+            border-left: 4px solid var(--orange-500);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .highlight-box h5 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--orange-700);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .highlight-box p {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        /* ===== DATA PILLS ===== */
+        .data-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 1rem 0;
+        }
+        .data-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: var(--orange-50);
+            border: 1px solid var(--orange-200);
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--orange-700);
+        }
+        .data-pill strong {
+            font-weight: 700;
+        }
+
+        /* ===== ACCORDION ===== */
+        .accordion { margin-bottom: 1.5rem; }
+        .accordion-item {
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            margin-bottom: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .accordion-item:hover { border-color: var(--orange-300); }
+        .accordion-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 1rem 1.25rem;
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            text-align: left;
+            transition: var(--transition);
+        }
+        .accordion-trigger:hover { background: var(--orange-50); }
+        .accordion-trigger .acc-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .accordion-trigger .acc-icon {
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+        .accordion-trigger .chevron {
+            flex-shrink: 0;
+            width: 20px; height: 20px;
+            transition: transform 0.3s ease;
+            color: var(--gray-400);
+        }
+        .accordion-item.open .accordion-trigger .chevron {
+            transform: rotate(180deg);
+            color: var(--orange-500);
+        }
+        .accordion-item.open .accordion-trigger {
+            background: var(--orange-50);
+            color: var(--orange-700);
+        }
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .accordion-body-inner {
+            padding: 1rem 1.25rem 1.25rem;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            border-top: 1px solid var(--gray-100);
+        }
+        .accordion-body-inner strong { color: var(--gray-800); }
+        .accordion-body-inner ul {
+            padding-left: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        .accordion-body-inner li { margin-bottom: 0.3rem; }
+
+        /* ===== EXAMPLE CASE ===== */
+        .example-case {
+            background: var(--white);
+            border: 2px solid var(--orange-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+        .example-header {
+            background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .example-header h5 {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        .example-body { padding: 1.5rem; }
+        .example-enunciado {
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            border-left: 3px solid var(--orange-400);
+        }
+        .example-enunciado strong { color: var(--gray-900); }
+        .solution-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--orange-500);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .solution-toggle:hover { background: var(--orange-600); transform: translateY(-1px); }
+        .solution-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .solution-content.open { max-height: 1500px; }
+        .solution-inner {
+            margin-top: 1rem;
+            padding: 1.25rem;
+            background: var(--orange-50);
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            color: var(--gray-700);
+            border: 1px solid var(--orange-200);
+        }
+        .solution-inner h6 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--orange-700);
+            margin-bottom: 0.5rem;
+        }
+        .solution-inner ol, .solution-inner ul { padding-left: 1.2rem; margin: 0.5rem 0; }
+        .solution-inner li { margin-bottom: 0.4rem; }
+        .solution-inner .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-danger { background: #FEE2E2; color: #991B1B; }
+        .badge-warning { background: #FEF3C7; color: #92400E; }
+        .badge-info { background: #DBEAFE; color: #1E40AF; }
+        .badge-success { background: #D1FAE5; color: #065F46; }
+
+        /* ===== VISUAL DIAGRAM ===== */
+        .diagram-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            padding: 1rem;
+        }
+        .diagram-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 16px;
+            background: var(--white);
+            border: 2px solid var(--orange-300);
+            border-radius: var(--radius-md);
+            text-align: center;
+            min-width: 100px;
+            transition: var(--transition);
+        }
+        .diagram-node:hover {
+            border-color: var(--orange-500);
+            box-shadow: var(--shadow-md);
+            transform: scale(1.05);
+        }
+        .diagram-node .node-icon { font-size: 1.5rem; }
+        .diagram-node .node-label { font-size: 0.75rem; font-weight: 600; color: var(--gray-700); }
+        .diagram-arrow {
+            font-size: 1.2rem;
+            color: var(--orange-400);
+            padding: 0 6px;
+        }
+
+        /* ===== TABLE ===== */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .styled-table thead {
+            background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+            color: var(--white);
+        }
+        .styled-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .styled-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--gray-700);
+        }
+        .styled-table tbody tr:hover { background: var(--orange-50); }
+        .styled-table tbody tr:last-child td { border-bottom: none; }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 1.5rem 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--orange-300), var(--orange-500));
+            border-radius: 99px;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            background: var(--orange-500);
+            border: 3px solid var(--white);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px var(--orange-200);
+        }
+        .timeline-item h5 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        .timeline-item p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        /* ===== TABS ===== */
+        .tabs-container { margin: 1.5rem 0; }
+        .tabs-header {
+            display: flex;
+            gap: 4px;
+            border-bottom: 2px solid var(--gray-200);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab-btn {
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: var(--transition);
+        }
+        .tab-btn:hover { color: var(--orange-500); }
+        .tab-btn.active {
+            color: var(--orange-600);
+            font-weight: 700;
+            border-bottom-color: var(--orange-500);
+        }
+        .tab-panel {
+            display: none;
+            padding: 1.25rem 0;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-panel.active { display: block; }
+
+        /* ===== FLIP CARDS ===== */
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .flip-card {
+            perspective: 1000px;
+            height: 200px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+            color: var(--white);
+        }
+        .flip-card-front .flip-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .flip-card-front h5 { font-size: 0.9rem; font-weight: 700; }
+        .flip-card-front small { font-size: 0.7rem; opacity: 0.8; margin-top: 0.3rem; }
+        .flip-card-back {
+            background: var(--white);
+            border: 2px solid var(--orange-300);
+            color: var(--gray-700);
+            transform: rotateY(180deg);
+            font-size: 0.8rem;
+            overflow-y: auto;
+        }
+
+        /* ===== QUIZ WIDGET ===== */
+        .quiz-widget {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .quiz-widget h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .quiz-question {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+        }
+        .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem; }
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.88rem;
+        }
+        .quiz-option:hover { border-color: var(--orange-400); background: var(--orange-50); }
+        .quiz-option.selected { border-color: var(--orange-500); background: var(--orange-50); }
+        .quiz-option.correct { border-color: #10B981; background: #D1FAE5; }
+        .quiz-option.incorrect { border-color: #EF4444; background: #FEE2E2; }
+        .quiz-option .radio {
+            width: 18px; height: 18px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .quiz-option.selected .radio {
+            border-color: var(--orange-500);
+            background: var(--orange-500);
+        }
+        .quiz-option.selected .radio::after {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--white);
+            border-radius: 50%;
+        }
+        .quiz-feedback {
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: none;
+        }
+        .quiz-feedback.show { display: block; }
+        .quiz-feedback.correct-fb { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+        .quiz-feedback.incorrect-fb { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+        /* ===== COMPARISON LAYOUT ===== */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .comparison-col {
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+        }
+        .comparison-col.col-a {
+            background: var(--orange-50);
+            border: 1px solid var(--orange-200);
+        }
+        .comparison-col.col-b {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+        }
+        .comparison-col h5 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .comparison-col.col-a h5 { color: var(--orange-700); }
+        .comparison-col.col-b h5 { color: var(--gray-700); }
+        .comparison-col p, .comparison-col ul {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+        .comparison-col ul { padding-left: 1.2rem; }
+        .comparison-col li { margin-bottom: 0.3rem; }
+
+        /* ===== FORMULA BOX ===== */
+        .formula-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gray-900);
+            color: var(--white);
+            padding: 14px 24px;
+            border-radius: var(--radius-md);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+        .formula-box .formula-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--orange-400);
+        }
+
+        /* ===== ICON LIST ===== */
+        .icon-list { list-style: none; padding: 0; margin: 1rem 0; }
+        .icon-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 0.88rem;
+            color: var(--gray-700);
+        }
+        .icon-list li .il-icon {
+            flex-shrink: 0;
+            width: 28px; height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--orange-100);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--gray-900);
+            color: var(--gray-400);
+            padding: 2rem;
+            text-align: center;
+        }
+        .footer-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .footer-brand {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+        .footer-author {
+            font-size: 0.85rem;
+            color: var(--orange-400);
+        }
+        .footer-divider {
+            width: 40px;
+            height: 3px;
+            background: var(--orange-500);
+            margin: 1rem auto;
+            border-radius: 99px;
+        }
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero { padding: 2rem 1.25rem 3rem; }
+            .hero-stats { gap: 1.5rem; }
+            .main-content { padding: 1.5rem 1rem 3rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .comparison { grid-template-columns: 1fr; }
+            .flip-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+            .diagram-flow { flex-direction: column; gap: 4px; }
+            .diagram-arrow { transform: rotate(90deg); }
+            .section-header { gap: 0.75rem; }
+            .section-number { width: 40px; height: 40px; font-size: 1rem; }
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px; height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--orange-500);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+        .back-to-top.visible { opacity: 1; transform: translateY(0); }
+        .back-to-top:hover { background: var(--orange-600); transform: translateY(-2px); }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .nav-container, .progress-bar-container, .back-to-top { display: none; }
+            .hero { padding: 1.5rem; }
+            .main-content { padding: 1rem; }
+            .accordion-body { max-height: none !important; }
+            .solution-content { max-height: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-shape hero-shape-3"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Recurso Didáctico
+        </div>
+        <h1>
+            T.S. en Coordinación en Emergencias y Protección Civil
+            <small>Medidas Preventivas para la Reducción del Riesgo</small>
+        </h1>
+        <p class="hero-subtitle">Guía interactiva con contenidos sintetizados, casos prácticos y autoevaluación</p>
+    </div>
+</header>
+
+<!-- ===== PROGRESS BAR ===== -->
+<div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav-container" id="navContainer">
+    <div class="nav-inner">
+        <button class="nav-btn active" onclick="scrollToSection('section-1')"><span class="nav-num">1</span>Estructurales</button>
+        <button class="nav-btn" onclick="scrollToSection('section-2')"><span class="nav-num">2</span>No estructurales</button>
+        <button class="nav-btn" onclick="scrollToSection('section-3')"><span class="nav-num">3</span>Edificios</button>
+        <button class="nav-btn" onclick="scrollToSection('section-4')"><span class="nav-num">4</span>Evacuación</button>
+        <button class="nav-btn" onclick="scrollToSection('section-5')"><span class="nav-num">5</span>Sust. peligrosas</button>
+        <button class="nav-btn" onclick="scrollToSection('section-6')"><span class="nav-num">6</span>Inspecciones</button>
+        <button class="nav-btn" onclick="scrollToSection('section-7')"><span class="nav-num">7</span>Investigación</button>
+        <button class="nav-btn" onclick="scrollToSection('section-8')"><span class="nav-num">8</span>Informes</button>
+        <button class="nav-btn" onclick="scrollToSection('section-9')"><span class="nav-num">9</span>Coste-Beneficio</button>
+    </div>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content">
+
+    <!-- ====================== SECTION 1 ====================== -->
+    <section class="section reveal" id="section-1">
+        <div class="section-header">
+            <div class="section-number">1</div>
+            <h2 class="section-title">Medidas <span>Estructurales</span> para la Prevención de Riesgos Naturales</h2>
+        </div>
+
+        <div class="highlight-box">
+            <h5>🔑 Concepto clave</h5>
+            <p>Las medidas estructurales son <strong>obras de ingeniería</strong> que modifican el territorio para reducir la vulnerabilidad. Requieren estudios técnicos, ambientales y socioeconómicos previos.</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">🌊</div>
+                <h4>Defensas contra inundaciones</h4>
+                <ul>
+                    <li><strong>Diques longitudinales:</strong> encauzan ríos con muros o terraplenes</li>
+                    <li><strong>Presas de laminación:</strong> almacenan agua temporal para suavizar picos</li>
+                    <li><strong>Canales de derivación:</strong> desvían caudal a rutas alternativas</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">⛰️</div>
+                <h4>Estabilización de laderas</h4>
+                <ul>
+                    <li><strong>Muros de gravedad:</strong> resisten por su masa</li>
+                    <li><strong>Muros ménsula (L):</strong> aprovechan el peso del terreno</li>
+                    <li><strong>Mallas y geoceldas:</strong> flexibles y permeables</li>
+                    <li><strong>Drenes californianos/subhorizontales</strong></li>
+                    <li><strong>Biotecnología:</strong> plantas + estructuras</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏗️</div>
+                <h4>Consolidación de terrenos</h4>
+                <ul>
+                    <li><strong>Inyecciones:</strong> lechadas de cemento/químicas</li>
+                    <li><strong>Pilotes de grava compactada</strong></li>
+                    <li><strong>Precarga con sobrecarga temporal</strong></li>
+                    <li><strong>Anclajes activos:</strong> tracción a roca profunda</li>
+                    <li><strong>Vibrocompactación:</strong> evita licuefacción sísmica</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔥</div>
+                <h4>Barreras cortafuegos</h4>
+                <ul>
+                    <li>Franjas sin vegetación: <strong>30-50 m</strong> (llano), <strong>+100 m</strong> (ladera)</li>
+                    <li>Áreas cortafuegos con carga de combustible reducida</li>
+                    <li>Puntos de agua: ≥ <strong>120 m³</strong> para helicópteros</li>
+                    <li>Red viaria: ancho ≥ <strong>4 m</strong>, pendiente máx <strong>12%</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="data-pills">
+            <div class="data-pill">🌊 Caudal punta → <strong>Estudios hidrológicos</strong></div>
+            <div class="data-pill">⛰️ Laderas → <strong>Estudio geotécnico</strong></div>
+            <div class="data-pill">🔥 Cortafuegos → <strong>Desbroces periódicos</strong></div>
+        </div>
+
+        <!-- EJEMPLO PRÁCTICO 1 -->
+        <div class="example-case">
+            <div class="example-header">
+                <span>📝</span>
+                <h5>Caso práctico 1 — Defensas contra inundaciones</h5>
+            </div>
+            <div class="example-body">
+                <div class="example-enunciado">
+                    <strong>Enunciado:</strong> Una comarca tiene un río con caudal punta de <strong>350 m³/s</strong> (T50), pero el cauce urbano solo soporta <strong>180 m³/s</strong>. ¿Qué medidas estructurales combinarías?
+                </div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">
+                    👁️ Ver solución
+                </button>
+                <div class="solution-content">
+                    <div class="solution-inner">
+                        <h6>✅ Solución — Defensa en profundidad</h6>
+                        <ol>
+                            <li><strong>Presa de laminación</strong> aguas arriba → reduce el pico de 350 a ~250 m³/s</li>
+                            <li><strong>Diques longitudinales</strong> en tramo urbano → elevan capacidad a 250+ m³/s con margen</li>
+                            <li><strong>Canal de derivación</strong> complementario hacia zona de expansión natural</li>
+                        </ol>
+                        <p style="margin-top:0.5rem;"><strong>Lógica:</strong> Combinación origen + cauce + derivación = defensa en profundidad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div class="quiz-widget" id="quiz-1">
+            <h4>🧠 Autoevaluación</h4>
+            <div class="quiz-question">¿Cuál es el volumen mínimo de los puntos de agua para helicópteros pesados en las barreras cortafuegos?</div>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>80 m³</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true)"><div class="radio"></div>120 m³</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>200 m³</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>50 m³</div>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <!-- ====================== SECTION 2 ====================== -->
+    <section class="section reveal" id="section-2">
+        <div class="section-header">
+            <div class="section-number">2</div>
+            <h2 class="section-title">Medidas <span>No Estructurales</span> para la Prevención</h2>
+        </div>
+
+        <div class="highlight-box">
+            <h5>🔑 Concepto clave</h5>
+            <p>Modifican <strong>patrones de ocupación</strong> del territorio, regulan actividades en zonas de riesgo y fortalecen la <strong>cultura preventiva</strong>. Sin grandes obras de ingeniería.</p>
+        </div>
+
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">🗺️</span> Zonificación territorial</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    <ul>
+                        <li>Mapas que combinan <strong>peligrosidad + vulnerabilidad + exposición</strong></li>
+                        <li><strong>Alto riesgo:</strong> prohibición o restricción del desarrollo urbano</li>
+                        <li><strong>Riesgo moderado:</strong> condiciones técnicas obligatorias</li>
+                        <li>Coordinación entre administraciones (los fenómenos superan límites municipales)</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">🌲</span> Gestión forestal y quemas prescritas</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    <ul>
+                        <li><strong>Claras selectivas:</strong> bajan densidad del arbolado</li>
+                        <li><strong>Poda de ramas inferiores:</strong> cortan continuidad vertical del combustible</li>
+                        <li><strong>Quemas prescritas:</strong> solo con alta humedad, viento limitado, cortafuegos perimetrales</li>
+                        <li><strong>Modelos de combustible:</strong> clasifican vegetación (cantidad, distribución, compactación)</li>
+                        <li><strong>Interfaz urbano-forestal:</strong> franjas con especies menos inflamables + riego de apoyo</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">📚</span> Cultura preventiva y educación</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    <ul>
+                        <li><strong>Infantil:</strong> juegos educativos</li>
+                        <li><strong>Primaria:</strong> proyectos interdisciplinares</li>
+                        <li><strong>Secundaria:</strong> análisis científico</li>
+                        <li><strong>Adultos:</strong> medios locales, redes sociales, kits de supervivencia</li>
+                        <li><strong>Simulacros comunitarios:</strong> validan protocolos con escenarios realistas</li>
+                        <li><strong>Análisis retrospectivo:</strong> identificar patrones de sucesos pasados</li>
+                    </ul>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- EJEMPLO PRÁCTICO 2 -->
+        <div class="example-case">
+            <div class="example-header">
+                <span>📝</span>
+                <h5>Caso práctico 2 — Población diversa y coordinación</h5>
+            </div>
+            <div class="example-body">
+                <div class="example-enunciado">
+                    <strong>Enunciado:</strong> Tras unas inundaciones, la población de origen extranjero no recibió las alertas y hubo coordinación deficiente entre servicios. ¿Qué medidas no estructurales propondrías?
+                </div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁️ Ver solución</button>
+                <div class="solution-content">
+                    <div class="solution-inner">
+                        <ol>
+                            <li><strong>Alertas multiidioma:</strong> mensajes traducidos, pictogramas universales, intérpretes</li>
+                            <li><strong>Protocolos actualizados</strong> de coordinación interinstitucional con responsabilidades claras</li>
+                            <li><strong>Base de datos de lecciones aprendidas</strong> con campos estandarizados</li>
+                            <li><strong>Simulacros comunitarios</strong> periódicos que incluyan población diversa</li>
+                            <li><strong>Campañas educativas</strong> en colegios y asociaciones adaptadas al contexto local</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-widget" id="quiz-2">
+            <h4>🧠 Autoevaluación</h4>
+            <div class="quiz-question">¿En qué consiste la interfaz urbano-forestal?</div>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>Una app de gestión de incendios</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>El límite entre el monte y la zona costera</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true)"><div class="radio"></div>Franjas entre zona urbana y forestal con especies menos inflamables y riego de apoyo</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>Una zona donde se prohíbe cualquier tipo de construcción</div>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <!-- ====================== SECTION 3 ====================== -->
+    <section class="section reveal" id="section-3">
+        <div class="section-header">
+            <div class="section-number">3</div>
+            <h2 class="section-title">Medios y Medidas en <span>Edificios</span> y Planes de Autoprotección</h2>
+        </div>
+
+        <div class="highlight-box">
+            <h5>🛡️ Principio rector</h5>
+            <p><strong>Defensa en profundidad:</strong> múltiples barreras de protección combinadas. Si una falla, la siguiente actúa.</p>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs-container" id="tabs-3">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab(this, 'tab3-pasiva')">🧱 Protección pasiva</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab3-activa')">🚨 Protección activa</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab3-humana')">👥 Organización humana</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab3-revision')">📋 Revisión de planes</button>
+            </div>
+
+            <div class="tab-panel active" id="tab3-pasiva">
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-icon">🧱</div>
+                        <h4>Compartimentación horizontal</h4>
+                        <p>Muros cortafuegos y forjados con resistencia de <strong>60-180 min</strong>. Puertas cortafuegos con cierre automático al saltar la alarma.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🏢</div>
+                        <h4>Compartimentación vertical</h4>
+                        <p>Protección de escaleras, ascensores y conductos. Sellado de penetraciones obligatorio (collares cortafuegos, masillas intumescentes).</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🔬</div>
+                        <h4>Materiales — Euroclases</h4>
+                        <p>Clasificación: <strong>A1, A2, B…</strong> El hormigón armado tiene excelente comportamiento. El acero necesita <strong>pinturas intumescentes</strong> (Tª crítica ~550 °C).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab3-activa">
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-icon">💡</div>
+                        <h4>Detectores</h4>
+                        <ul>
+                            <li><strong>Ópticos (IR):</strong> eficaces en fuegos lentos</li>
+                            <li><strong>Termovelocimétricos:</strong> responden a incremento de Tª (vapores)</li>
+                            <li><strong>Centrales analógicas:</strong> identifican cada detector individualmente</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💧</div>
+                        <h4>Rociadores automáticos</h4>
+                        <p>La medida más efectiva: <strong>detección + alarma + extinción</strong> simultáneas.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🧪</div>
+                        <h4>Gases inertes y CO₂</h4>
+                        <ul>
+                            <li><strong>Argón/nitrógeno:</strong> reducen O₂, seguros para personas (descarga &lt;60 s)</li>
+                            <li><strong>CO₂:</strong> eficaz para riesgos eléctricos pero exige evacuación total</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab3-humana">
+                <div class="styled-table" style="overflow-x:auto;">
+                    <table class="styled-table">
+                        <thead><tr><th>Equipo</th><th>Función</th><th>Medios</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Jefe de Emergencia</strong></td><td>Decisión evacuación / confinamiento / normalización</td><td>Mando único</td></tr>
+                            <tr><td><strong>EPI</strong> (1ª intervención)</td><td>Actúan en <strong>3-5 min</strong></td><td>Extintores y BIE</td></tr>
+                            <tr><td><strong>ESI</strong> (2ª intervención)</td><td>Intervención avanzada</td><td>Mangueras 45 mm, ERA</td></tr>
+                            <tr><td><strong>Eq. Evacuación</strong></td><td>Control de flujo y asistencia a PMR</td><td>Recorridos señalizados</td></tr>
+                            <tr><td><strong>Eq. Primeros Auxilios</strong></td><td>Soporte Vital Básico</td><td>Botiquines</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-pills" style="margin-top:1rem;">
+                    <div class="data-pill">📅 Formación inicial: <strong>8-20 h</strong></div>
+                    <div class="data-pill">🔄 Reciclaje: <strong>anual</strong></div>
+                    <div class="data-pill">🏃 Simulacros: <strong>semestrales</strong></div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab3-revision">
+                <ul class="icon-list">
+                    <li><span class="il-icon">📝</span><span><strong>Auditoría documental:</strong> verificar que planos y procedimientos reflejen condiciones actuales</span></li>
+                    <li><span class="il-icon">📅</span><span><strong>Revisión general:</strong> mínimo cada <strong>3 años</strong>; revisiones parciales tras cambios significativos</span></li>
+                    <li><span class="il-icon">📊</span><span><strong>Indicadores:</strong> tiempo medio de detección, tiempo de evacuación por ocupante, % falsas alarmas</span></li>
+                    <li><span class="il-icon">🗂️</span><span><strong>Gestión de versiones:</strong> retirar documentación obsoleta</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- EJEMPLO 3 -->
+        <div class="example-case">
+            <div class="example-header">
+                <span>📝</span>
+                <h5>Caso práctico 3 — Hospital sin actualizar</h5>
+            </div>
+            <div class="example-body">
+                <div class="example-enunciado">
+                    <strong>Enunciado:</strong> Un hospital no actualiza su plan de autoprotección en 5 años. Se instaló un acelerador lineal, se renovó climatización y la plantilla creció un 30%. ¿Pasos?
+                </div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁️ Ver solución</button>
+                <div class="solution-content">
+                    <div class="solution-inner">
+                        <ol>
+                            <li>Nuevo <strong>análisis de riesgos</strong> incorporando riesgo radiológico del acelerador</li>
+                            <li>Verificar <strong>presiones diferenciales</strong> en quirófanos tras cambiar climatización</li>
+                            <li>Recalcular <strong>capacidad de evacuación</strong> para +30% plantilla</li>
+                            <li><strong>Formación específica</strong> al personal sanitario sobre nuevos riesgos</li>
+                            <li>Establecer <strong>procedimiento de revisión anual</strong> con medicina preventiva</li>
+                            <li>Actualizar planos, inventarios y asignar <strong>nueva versión</strong></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== SECTION 4 ====================== -->
+    <section class="section reveal" id="section-4">
+        <div class="section-header">
+            <div class="section-number">4</div>
+            <h2 class="section-title"><span>Evacuación</span> y Confinamiento</h2>
+        </div>
+
+        <!-- EVACUACIÓN vs CONFINAMIENTO -->
+        <div class="comparison">
+            <div class="comparison-col col-a">
+                <h5>🚶 Evacuación</h5>
+                <ul>
+                    <li>Velocidad peatonal: <strong>1,2-1,5 m/s</strong></li>
+                    <li>Vías: ≥ <strong>6 m</strong> de ancho</li>
+                    <li>Sectores con puntos de encuentro intermedios</li>
+                    <li>Zonas recepción: <strong>3,5 m²/pers</strong> (corta) / <strong>6 m²/pers</strong> (larga)</li>
+                    <li>Tiempo urbano: <strong>4 h</strong> (parcial) a <strong>12-24 h</strong> (total)</li>
+                    <li>Margen: <strong>25-30%</strong> para imprevistos</li>
+                </ul>
+            </div>
+            <div class="comparison-col col-b">
+                <h5>🏠 Confinamiento</h5>
+                <ul>
+                    <li>Preferible ante <strong>nubes tóxicas</strong> de corta duración</li>
+                    <li>Edificios de hormigón con sellado</li>
+                    <li>≥ <strong>2 m²/persona</strong> para O₂ hasta ≤6 h</li>
+                    <li>Agua: <strong>4 L/pers/día</strong></li>
+                    <li>CO₂ ≤ <strong>5.000 ppm</strong></li>
+                    <li>Desconfinamiento gradual: ventilar <strong>30-60 min</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="data-pills">
+            <div class="data-pill">💧 Agua evacuación: <strong>15 L/pers/día</strong></div>
+            <div class="data-pill">🍽️ Alimentos: <strong>2.200 kcal</strong></div>
+            <div class="data-pill">📢 Sirenas: ≥ <strong>130 dB a 30 m</strong></div>
+            <div class="data-pill">📱 Cell Broadcast</div>
+        </div>
+
+        <!-- Diagrama coordinación -->
+        <h4 style="margin:1.5rem 0 0.5rem; font-weight:700; color:var(--gray-900);">Cadena de coordinación (subsidiariedad)</h4>
+        <div class="diagram-flow">
+            <div class="diagram-node"><span class="node-icon">🏛️</span><span class="node-label">Municipal</span></div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-node"><span class="node-icon">🏢</span><span class="node-label">Provincial</span></div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-node"><span class="node-icon">🇪🇸</span><span class="node-label">Nacional</span></div>
+        </div>
+
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">📡</span> Sistemas de alerta</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    <ul>
+                        <li><strong>Redundancia:</strong> megafonía + sirenas + Cell Broadcast</li>
+                        <li><strong>Discapacidad auditiva:</strong> paneles LED, señales intermitentes</li>
+                        <li><strong>Discapacidad visual:</strong> locución clara y repetición</li>
+                        <li><strong>Mensajes voz:</strong> ≤ <strong>45 s</strong> / texto ≤ <strong>160 caracteres</strong></li>
+                        <li>Varios idiomas con <strong>pictogramas universales</strong></li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">🚒</span> Servicios de emergencia</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    <ul>
+                        <li><strong>Protección Civil:</strong> coordina evacuación</li>
+                        <li><strong>Fuerzas de Seguridad:</strong> mantienen orden</li>
+                        <li><strong>Bomberos:</strong> ejecutan rescates</li>
+                        <li><strong>Sanitarios:</strong> atienden emergencias</li>
+                        <li><strong>Servicios Sociales:</strong> población vulnerable</li>
+                        <li>Comunicaciones vía <strong>red TETRA</strong></li>
+                    </ul>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- EJEMPLO 4 -->
+        <div class="example-case">
+            <div class="example-header">
+                <span>📝</span>
+                <h5>Caso práctico 4 — Fuga de cloro: ¿evacuar o confinar?</h5>
+            </div>
+            <div class="example-body">
+                <div class="example-enunciado">
+                    <strong>Enunciado:</strong> Fuga de cloro afecta a un barrio con <strong>3.000 hab</strong>. Viento a 15 km/h hacia ellos. Nube prevista 2-3 h. ¿Evacuar o confinar?
+                </div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁️ Ver solución</button>
+                <div class="solution-content">
+                    <div class="solution-inner">
+                        <h6>✅ CONFINAR</h6>
+                        <ol>
+                            <li>Nube tóxica de <strong>corta duración</strong> (2-3 h &lt; límite 6 h)</li>
+                            <li>Cloro = gas <strong>denso</strong> → pisos superiores protegen</li>
+                            <li>Evacuar 3.000 personas con viento en contra → <strong>exposición durante desplazamiento</strong></li>
+                        </ol>
+                        <p style="margin-top:0.5rem;"><strong>Medidas:</strong> Cell Broadcast (cerrar puertas/ventanas, apagar ventilación, subir arriba), detectores portátiles, plan alternativo de evacuación preparado, desconfinamiento gradual (30-60 min ventilación).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-widget" id="quiz-4">
+            <h4>🧠 Autoevaluación</h4>
+            <div class="quiz-question">En un confinamiento, ¿cuál es la concentración máxima de CO₂ aceptable?</div>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>1.000 ppm</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>3.000 ppm</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true)"><div class="radio"></div>5.000 ppm</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>10.000 ppm</div>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <!-- ====================== SECTION 5 ====================== -->
+    <section class="section reveal" id="section-5">
+        <div class="section-header">
+            <div class="section-number">5</div>
+            <h2 class="section-title">Prevención frente a <span>Sustancias Peligrosas</span></h2>
+        </div>
+
+        <div class="highlight-box">
+            <h5>⚠️ Responsabilidad compartida</h5>
+            <p>La prevención trasciende la seguridad industrial: es responsabilidad de <strong>empresas, administraciones y sociedad</strong>.</p>
+        </div>
+
+        <!-- Defensa en profundidad - visual -->
+        <h4 style="margin-bottom:0.75rem; font-weight:700; color:var(--gray-900);">Defensa en profundidad — Barreras de seguridad</h4>
+        <div class="diagram-flow">
+            <div class="diagram-node" style="border-color: #10B981;"><span class="node-icon">🛡️</span><span class="node-label">Pasivas<br><small style="font-size:0.65rem;color:var(--gray-500)">Diseño seguro</small></span></div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-node" style="border-color: #3B82F6;"><span class="node-icon">⚙️</span><span class="node-label">Control<br><small style="font-size:0.65rem;color:var(--gray-500)">Válvulas + algoritmos</small></span></div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-node" style="border-color: #F59E0B;"><span class="node-icon">🔧</span><span class="node-label">SIS<br><small style="font-size:0.65rem;color:var(--gray-500)">IEC 61508</small></span></div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-node" style="border-color: var(--orange-500);"><span class="node-icon">🏗️</span><span class="node-label">Contención<br><small style="font-size:0.65rem;color:var(--gray-500)">Doble pared</small></span></div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-node" style="border-color: #EF4444;"><span class="node-icon">💨</span><span class="node-label">Mitigación<br><small style="font-size:0.65rem;color:var(--gray-500)">Aspersión, cortinas</small></span></div>
+        </div>
+
+        <div class="card-grid" style="margin-top:1.5rem;">
+            <div class="card">
+                <div class="card-icon">🗺️</div>
+                <h4>Usos del suelo</h4>
+                <ul>
+                    <li><strong>Zona de intervención:</strong> efectos letales</li>
+                    <li><strong>Zona de alerta:</strong> daños graves</li>
+                    <li><strong>Zona de amortiguación:</strong> parques, agricultura</li>
+                    <li>Limitar centros educativos y sanitarios</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">📡</div>
+                <h4>Detección y alerta precoz</h4>
+                <ul>
+                    <li>Sensores: electroquímicos, IR, fotométricos</li>
+                    <li>Redundancia + diversificación de principios</li>
+                    <li>Integración con <strong>SCADA</strong></li>
+                    <li>Modelos meteorológicos en tiempo real</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h4>Servicios esenciales</h4>
+                <ul>
+                    <li>Electricidad, agua, telecomunicaciones…</li>
+                    <li><strong>Redundancia:</strong> infraestructuras duplicadas</li>
+                    <li><strong>Endurecimiento:</strong> filtración, sellado</li>
+                    <li>Planes de continuidad de negocio</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- EJEMPLO 5 -->
+        <div class="example-case">
+            <div class="example-header">
+                <span>📝</span>
+                <h5>Caso práctico 5 — Almacén de amoniaco</h5>
+            </div>
+            <div class="example-body">
+                <div class="example-enunciado">
+                    <strong>Enunciado:</strong> 50 t de amoniaco a 500 m de un barrio. Cubeta de retención con grietas, detector sin calibrar (2 años), sin protocolo de alerta. ¿Prioridades?
+                </div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁️ Ver solución</button>
+                <div class="solution-content">
+                    <div class="solution-inner">
+                        <h6><span class="badge badge-danger">URGENTE</span> Riesgo inminente</h6>
+                        <ol>
+                            <li>Reparar <strong>cubeta de retención</strong> o instalar secundaria</li>
+                            <li><strong>Calibrar detectores</strong> de amoniaco y verificar umbrales</li>
+                        </ol>
+                        <h6 style="margin-top:0.75rem;"><span class="badge badge-warning">CORTO PLAZO</span></h6>
+                        <ol start="3">
+                            <li>Red de sensores perimetrales → <strong>SCADA</strong></li>
+                            <li>Protocolo de alerta con sirenas y <strong>Cell Broadcast</strong></li>
+                            <li>Integrar la planta en el <strong>plan de emergencia exterior</strong></li>
+                        </ol>
+                        <h6 style="margin-top:0.75rem;"><span class="badge badge-info">MEDIO PLAZO</span></h6>
+                        <ol start="6">
+                            <li>Zona de <strong>amortiguación</strong> entre planta y barrio</li>
+                            <li>Cortinas de agua automáticas (mitigación)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== SECTION 6 ====================== -->
+    <section class="section reveal" id="section-6">
+        <div class="section-header">
+            <div class="section-number">6</div>
+            <h2 class="section-title"><span>Inspecciones</span> Preventivas</h2>
+        </div>
+
+        <div class="highlight-box">
+            <h5>🔍 Objetivo</h5>
+            <p>Verificar el <strong>cumplimiento de medidas de seguridad</strong> y promover la cultura de seguridad. Combinan verificación documental con pruebas funcionales.</p>
+        </div>
+
+        <!-- Periodicidad tabla -->
+        <div style="overflow-x:auto;">
+            <table class="styled-table">
+                <thead><tr><th>Tipo de actividad</th><th>Periodicidad</th><th>Competencia</th></tr></thead>
+                <tbody>
+                    <tr><td>🏭 Riesgo alto industrial</td><td><strong>3 años</strong></td><td>Comunidad autónoma</td></tr>
+                    <tr><td>🏭 Riesgo medio</td><td><strong>5 años</strong></td><td>Comunidad autónoma</td></tr>
+                    <tr><td>🎭 Espectáculos públicos</td><td><strong>Anual</strong></td><td>Ayuntamiento / CCAA</td></tr>
+                    <tr><td>🏢 Bajo riesgo industrial</td><td><strong>10 años</strong></td><td>Ayuntamiento</td></tr>
+                    <tr><td>⚠️ Extraordinarias</td><td>Tras accidentes o cambios</td><td>Variable</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="accordion" style="margin-top:1.5rem;">
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">🧱</span> Protección pasiva</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    Puertas cortafuegos, conductos sectorizados, sellado de penetraciones.
+                </div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">🚨</span> Protección activa</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    Pruebas funcionales de detectores con aerosoles, verificación de presión en rociadores, funcionamiento de bombas.
+                </div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">🚪</span> Evacuación</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    Anchuras de pasillos, puertas en sentido de evacuación, señalización medida con <strong>luxómetros</strong>.
+                </div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">⚡</span> Zonas ATEX</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    Clasificación de equipos eléctricos, mediciones de <strong>resistencia de tierra</strong>.
+                </div></div>
+            </div>
+        </div>
+
+        <!-- Régimen sancionador -->
+        <h4 style="margin:1.5rem 0 0.75rem; font-weight:700; color:var(--gray-900);">Régimen sancionador</h4>
+        <div class="card-grid">
+            <div class="card" style="border-top: 4px solid #FBBF24;">
+                <h4 style="color:#92400E;">Leves</h4>
+                <p>Documentación, señalización.</p>
+            </div>
+            <div class="card" style="border-top: 4px solid #F97316;">
+                <h4 style="color:#C2410C;">Graves</h4>
+                <p>Fallos en sistemas de protección, ausencia de planes.</p>
+            </div>
+            <div class="card" style="border-top: 4px solid #EF4444;">
+                <h4 style="color:#991B1B;">Muy graves</h4>
+                <p>Riesgo inmediato, actividad sin autorización. <strong>Medida cautelar:</strong> paralización o precintado.</p>
+            </div>
+        </div>
+
+        <!-- EJEMPLO 6 -->
+        <div class="example-case">
+            <div class="example-header">
+                <span>📝</span>
+                <h5>Caso práctico 6 — Inspección de discoteca</h5>
+            </div>
+            <div class="example-body">
+                <div class="example-enunciado">
+                    <strong>Enunciado:</strong> Discoteca (aforo 500): puerta de emergencia con candado, extintores caducados (6 meses), falta iluminación de emergencia en un tramo y no existe plan de autoprotección. Clasifica cada infracción.
+                </div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁️ Ver solución</button>
+                <div class="solution-content">
+                    <div class="solution-inner">
+                        <ul style="list-style:none;padding:0;">
+                            <li style="margin-bottom:0.75rem;">🚪 <strong>Puerta bloqueada</strong> → <span class="badge badge-danger">MUY GRAVE</span><br>Medida cautelar: <strong>suspensión de actividad</strong>. Correctora: barra antipánico homologada.</li>
+                            <li style="margin-bottom:0.75rem;">🧯 <strong>Extintores caducados</strong> → <span class="badge badge-warning">GRAVE</span><br>Retimbrado o sustitución. Plazo: <strong>15 días</strong>.</li>
+                            <li style="margin-bottom:0.75rem;">💡 <strong>Iluminación incompleta</strong> → <span class="badge badge-warning">GRAVE</span><br>Luminarias con ≥1 lux en recorridos. Plazo: <strong>30 días</strong>.</li>
+                            <li>📋 <strong>Sin plan de autoprotección</strong> → <span class="badge badge-warning">GRAVE</span><br>Elaborar y registrar. Plazo: <strong>3 meses</strong> + simulacro.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== SECTION 7 ====================== -->
+    <section class="section reveal" id="section-7">
+        <div class="section-header">
+            <div class="section-number">7</div>
+            <h2 class="section-title"><span>Investigación</span> Técnica de Accidentes</h2>
+        </div>
+
+        <div class="highlight-box">
+            <h5>💡 Filosofía</h5>
+            <p>Cada accidente es una <strong>fuente de información</strong> que, bien analizada, previene futuros eventos similares.</p>
+        </div>
+
+        <!-- FLIP CARDS - Metodologías -->
+        <h4 style="margin-bottom:0.75rem; font-weight:700;">Metodologías (haz clic para girar)</h4>
+        <div class="flip-grid">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="flip-icon">🔍</span>
+                        <h5>RCA</h5>
+                        <small>Análisis de Causas Raíz</small>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Descompone el evento en <strong>causas inmediatas</strong> (evento directo), <strong>básicas</strong> (condiciones subyacentes) y <strong>raíz</strong> (fallos en sistemas de gestión).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="flip-icon">🧀</span>
+                        <h5>Queso Suizo</h5>
+                        <small>Modelo de Reason</small>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Las defensas tienen <strong>fallos (agujeros)</strong> que, al <strong>alinearse</strong>, permiten que el accidente ocurra. Cada capa de queso = barrera de protección.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="flip-icon">🌳</span>
+                        <h5>Árbol de fallos</h5>
+                        <small>Lógica booleana</small>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Usa <strong>puertas AND/OR</strong> para representar combinaciones de eventos que llevan al fallo. Permite calcular probabilidades.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="flip-icon">🐟</span>
+                        <h5>Ishikawa</h5>
+                        <small>Diagrama causa-efecto</small>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Organiza factores en categorías: <strong>métodos, materiales, máquinas, mano de obra, gestión</strong>. Forma de espina de pez.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evidencias -->
+        <div class="accordion" style="margin-top:1.5rem;">
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">📸</span> Preservación de evidencias</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    <ul>
+                        <li>Perímetros de seguridad en la escena</li>
+                        <li>Fotos: <strong>vistas generales → detalles</strong> (con escalas)</li>
+                        <li>Muestras en recipientes adecuados con <strong>cadena de custodia</strong></li>
+                        <li>Técnicas forenses: análisis metalográfico (fatiga vs. sobrecarga), espectroscopia</li>
+                        <li>Evidencias digitales: registros SCADA, datos de control</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">🕐</span> Reconstrucción de secuencias</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    <ul>
+                        <li>Puntos temporales de referencia (registros, llamadas, testimonios)</li>
+                        <li>Testimonios: evaluación crítica por <strong>sesgos del estrés</strong></li>
+                        <li><strong>Simulación computacional</strong> para validar hipótesis</li>
+                        <li>Modelos 3D con información espacial y temporal</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                    <span class="acc-left"><span class="acc-icon">❓</span> Técnica de los 5 Porqués</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="accordion-body"><div class="accordion-body-inner">
+                    <p>Profundizar con preguntas sucesivas "¿Por qué?" hasta llegar a la <strong>causa raíz</strong> (normalmente fallos en el sistema de gestión). Cada respuesta genera la siguiente pregunta.</p>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- EJEMPLO 7 — 5 Porqués -->
+        <div class="example-case">
+            <div class="example-header">
+                <span>📝</span>
+                <h5>Caso práctico 7 — Incendio en almacén: 5 Porqués</h5>
+            </div>
+            <div class="example-body">
+                <div class="example-enunciado">
+                    <strong>Enunciado:</strong> Incendio en almacén iniciado en cuadro eléctrico. Detector más cercano no se activó. Bomberos tardaron 25 min. No había rociadores. Aplica los 5 porqués.
+                </div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁️ Ver solución</button>
+                <div class="solution-content">
+                    <div class="solution-inner">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h5>1. ¿Por qué se produjo el incendio?</h5>
+                                <p>Cortocircuito en cuadro eléctrico <strong>sobrecargado</strong>.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5>2. ¿Por qué estaba sobrecargado?</h5>
+                                <p>Se añadieron líneas de producción <strong>sin redimensionar</strong> la instalación.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5>3. ¿Por qué no se redimensionó?</h5>
+                                <p>No existía <strong>procedimiento de revisión</strong> eléctrica al modificar instalaciones.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5>4. ¿Por qué no se activó el detector?</h5>
+                                <p>Fuera de servicio por falta de <strong>mantenimiento</strong> (última revisión hace 3 años).</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5>5. ¿Por qué no se hacía mantenimiento?</h5>
+                                <p>No había <strong>programa de mantenimiento preventivo</strong> ni persona responsable.</p>
+                            </div>
+                        </div>
+                        <div class="highlight-box" style="margin-top:1rem;">
+                            <h5>🎯 Causa raíz</h5>
+                            <p>Sistema de gestión de seguridad deficiente. <strong>Recomendación:</strong> implantar evaluación de riesgos antes de modificaciones, contrato de mantenimiento e instalar rociadores.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== SECTION 8 ====================== -->
+    <section class="section reveal" id="section-8">
+        <div class="section-header">
+            <div class="section-number">8</div>
+            <h2 class="section-title">Análisis de Datos e <span>Informes</span> Técnicos</h2>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs-container" id="tabs-8">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab(this, 'tab8-estadistica')">📊 Estadística</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab8-sintesis')">🔗 Síntesis</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab8-informe')">📄 Estructura informe</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab8-graficos')">📈 Gráficos</button>
+            </div>
+
+            <div class="tab-panel active" id="tab8-estadistica">
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-icon">📐</div>
+                        <h4>Descriptiva</h4>
+                        <p>Media, mediana, desviación típica. Análisis de frecuencia con patrones estacionales, ciclos, tendencias.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🔬</div>
+                        <h4>Inferencial</h4>
+                        <ul>
+                            <li><strong>Chi-cuadrado:</strong> independencia entre variables categóricas</li>
+                            <li><strong>Pearson:</strong> correlación entre variables continuas</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📈</div>
+                        <h4>Regresión</h4>
+                        <p><strong>Simple:</strong> un predictor. <strong>Múltiple:</strong> varios predictores. Modelos predictivos para análisis de riesgos.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🧩</div>
+                        <h4>Multivariantes</h4>
+                        <p>Análisis de componentes principales (ACP) y de conglomerados (clusters).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab8-sintesis">
+                <ul class="icon-list">
+                    <li><span class="il-icon">🔧</span><span><strong>Datos técnicos:</strong> mediciones, análisis de laboratorio</span></li>
+                    <li><span class="il-icon">🗣️</span><span><strong>Testimonios:</strong> evaluar sesgos cognitivos, triangular fuentes</span></li>
+                    <li><span class="il-icon">📁</span><span><strong>Documentación administrativa:</strong> coherencia interna y externa</span></li>
+                    <li><span class="il-icon">🕐</span><span><strong>Integración temporal:</strong> líneas de tiempo</span></li>
+                    <li><span class="il-icon">🗺️</span><span><strong>Integración espacial:</strong> Sistemas de Información Geográfica (SIG)</span></li>
+                    <li><span class="il-icon">🔍</span><span><strong>Lagunas:</strong> interpolación o modelización</span></li>
+                </ul>
+            </div>
+
+            <div class="tab-panel" id="tab8-informe">
+                <div class="diagram-flow" style="flex-wrap:wrap;">
+                    <div class="diagram-node"><span class="node-icon">📋</span><span class="node-label">Resumen ejecutivo</span></div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="diagram-node"><span class="node-icon">📖</span><span class="node-label">Introducción</span></div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="diagram-node"><span class="node-icon">🔬</span><span class="node-label">Metodología</span></div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="diagram-node"><span class="node-icon">📊</span><span class="node-label">Resultados</span></div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="diagram-node"><span class="node-icon">🧠</span><span class="node-label">Análisis crítico</span></div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="diagram-node"><span class="node-icon">✅</span><span class="node-label">Recomendaciones</span></div>
+                </div>
+                <div class="highlight-box" style="margin-top:1rem;">
+                    <h5>📝 Versiones por audiencia</h5>
+                    <p><strong>Decisores políticos:</strong> implicaciones legales y presupuestarias. <strong>Técnicos:</strong> detalles metodológicos completos.</p>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab8-graficos">
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-icon">📉</div>
+                        <h4>Líneas</h4>
+                        <p>Tendencias temporales</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📊</div>
+                        <h4>Histogramas / Box</h4>
+                        <p>Distribuciones de datos</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🔵</div>
+                        <h4>Dispersión</h4>
+                        <p>Correlaciones entre variables</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🗺️</div>
+                        <h4>Mapas coropletas</h4>
+                        <p>Distribución geográfica</p>
+                    </div>
+                </div>
+                <div class="data-pills" style="margin-top:0.5rem;">
+                    <div class="data-pill">📏 Proporcionalidad de escalas</div>
+                    <div class="data-pill">🎨 Coherencia cromática</div>
+                    <div class="data-pill">♿ Accesibilidad (daltonismo)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EJEMPLO 8 -->
+        <div class="example-case">
+            <div class="example-header">
+                <span>📝</span>
+                <h5>Caso práctico 8 — 200 incendios forestales en 10 años</h5>
+            </div>
+            <div class="example-body">
+                <div class="example-enunciado">
+                    <strong>Enunciado:</strong> 200 incendios en 10 años con datos de mes, Tª máxima, humedad, superficie quemada y tiempo de respuesta. ¿Qué análisis justificaría inversiones en prevención?
+                </div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁️ Ver solución</button>
+                <div class="solution-content">
+                    <div class="solution-inner">
+                        <ol>
+                            <li><strong>Descriptivo:</strong> frecuencia por mes (estacionalidad), media y mediana de superficie</li>
+                            <li><strong>Correlación de Pearson:</strong> Tª/humedad vs. superficie quemada</li>
+                            <li><strong>Regresión múltiple:</strong> variable dependiente = superficie; predictores = Tª, humedad, tiempo respuesta</li>
+                            <li><strong>Serie temporal:</strong> evolución anual → ¿tendencia creciente?</li>
+                            <li><strong>Cartografía:</strong> mapa de coropletas de zonas más afectadas</li>
+                            <li><strong>Presentación:</strong> gráfico de líneas + mapa de calor + barras mensuales</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-widget" id="quiz-8">
+            <h4>🧠 Autoevaluación</h4>
+            <div class="quiz-question">¿Qué prueba estadística permite verificar la independencia entre dos variables categóricas?</div>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>Correlación de Pearson</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true)"><div class="radio"></div>Chi-cuadrado</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>Regresión múltiple</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>Análisis de componentes principales</div>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <!-- ====================== SECTION 9 ====================== -->
+    <section class="section reveal" id="section-9">
+        <div class="section-header">
+            <div class="section-number">9</div>
+            <h2 class="section-title">Evaluación de <span>Costes y Beneficios</span></h2>
+        </div>
+
+        <!-- Fórmulas -->
+        <h4 style="margin-bottom:0.75rem; font-weight:700;">Indicadores clave del ACB</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 1.5rem;">
+            <div class="formula-box"><span class="formula-label">VAN</span>Σ (Bₜ - Cₜ) / (1+r)ᵗ <span style="opacity:0.5; font-size:0.75rem; font-family:Inter, sans-serif;">→ positivo = viable</span></div>
+            <div class="formula-box"><span class="formula-label">TIR</span>tasa que hace VAN = 0</div>
+            <div class="formula-box"><span class="formula-label">B/C</span>VA beneficios / VA costes <span style="opacity:0.5; font-size:0.75rem; font-family:Inter, sans-serif;">→ &gt;1 eficiente</span></div>
+        </div>
+
+        <div class="data-pills">
+            <div class="data-pill">📅 Horizonte: <strong>15-30 años</strong></div>
+            <div class="data-pill">💰 Tasa descuento pública: <strong>3-7%</strong></div>
+            <div class="data-pill">🧑 VVE: <strong>3-6 M€</strong></div>
+            <div class="data-pill">❤️ QALY: <strong>30.000-50.000 €</strong></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container" id="tabs-9">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab(this, 'tab9-daños')">💥 Daños evitados</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab9-sensibilidad')">🎛️ Sensibilidad</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab9-priorizacion')">🏆 Priorización</button>
+            </div>
+
+            <div class="tab-panel active" id="tab9-daños">
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-icon">🏚️</div>
+                        <h4>Daños directos</h4>
+                        <p>Destrucción de bienes → <strong>coste de reposición</strong>.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📉</div>
+                        <h4>Daños indirectos</h4>
+                        <p>Pérdidas de producción, interrupción económica, gastos de emergencia.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🧑</div>
+                        <h4>Valor estadístico vida</h4>
+                        <p><strong>VVE:</strong> 3-6 M€. <strong>Capital Humano:</strong> VA ingresos futuros. <strong>QALY:</strong> 30-50k€.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🌿</div>
+                        <h4>Impactos ambientales</h4>
+                        <p>Valoración contingente o costes evitados. Costes médicos evitados.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab9-sensibilidad">
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-icon">📏</div>
+                        <h4>Determinístico</h4>
+                        <p><strong>Univariante:</strong> un parámetro a la vez. <strong>Multivariante:</strong> varios simultáneamente.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎭</div>
+                        <h4>Escenarios</h4>
+                        <p>Combinaciones <strong>optimista, pesimista y más probable</strong>.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎲</div>
+                        <h4>Monte Carlo</h4>
+                        <p>Múltiples realizaciones aleatorias con distribuciones de probabilidad → <strong>rangos de confianza</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab9-priorizacion">
+                <ul class="icon-list">
+                    <li><span class="il-icon">💰</span><span><strong>Eficiencia económica:</strong> relación B/C, VAN por euro invertido</span></li>
+                    <li><span class="il-icon">⚖️</span><span><strong>Equidad territorial:</strong> áreas históricamente desatendidas</span></li>
+                    <li><span class="il-icon">🧓</span><span><strong>Vulnerabilidad social:</strong> mayores, infantil, discapacidad</span></li>
+                    <li><span class="il-icon">🔢</span><span><strong>AHP:</strong> Proceso Analítico Jerárquico → asignar pesos a criterios</span></li>
+                    <li><span class="il-icon">🔄</span><span><strong>Sinergia:</strong> efectos combinados entre medidas</span></li>
+                    <li><span class="il-icon">🛡️</span><span><strong>Robustez:</strong> actuaciones que funcionan bien bajo distintos escenarios</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- EJEMPLO 9 -->
+        <div class="example-case">
+            <div class="example-header">
+                <span>📝</span>
+                <h5>Caso práctico 9 — Priorización con 2 M€</h5>
+            </div>
+            <div class="example-body">
+                <div class="example-enunciado">
+                    <strong>Enunciado:</strong> Presupuesto de 2 M€. Opciones: A) Diques (1,5 M€, B/C 2,1); B) Alerta temprana (400k€, B/C 1,8); C) Residencia ancianos (300k€, B/C 1,2); D) Escuela en riesgo (600k€, B/C 1,4). ¿Combinación multicriterio?
+                </div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁️ Ver solución</button>
+                <div class="solution-content">
+                    <div class="solution-inner">
+                        <p style="margin-bottom:0.75rem;"><strong>Pesos:</strong> Eficiencia económica 40% | Vulnerabilidad social 35% | Urgencia 25%</p>
+                        <div style="overflow-x:auto;">
+                            <table class="styled-table">
+                                <thead><tr><th>Opción</th><th>Coste</th><th>B/C</th><th>Vulnerabilidad</th><th>¿Seleccionada?</th></tr></thead>
+                                <tbody>
+                                    <tr><td>C) Residencia ancianos</td><td>300k€</td><td>1,2</td><td>⬆️ Muy alta</td><td><span class="badge badge-success">SÍ</span></td></tr>
+                                    <tr><td>B) Alerta temprana</td><td>400k€</td><td>1,8</td><td>⬆️ Alta</td><td><span class="badge badge-success">SÍ</span></td></tr>
+                                    <tr><td>D) Escuela en riesgo</td><td>600k€</td><td>1,4</td><td>⬆️ Alta (menores)</td><td><span class="badge badge-success">SÍ</span></td></tr>
+                                    <tr><td>A) Diques</td><td>1,5 M€</td><td>2,1</td><td>↔️ Media</td><td><span class="badge badge-info">PARCIAL</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p style="margin-top:0.75rem;"><strong>Total:</strong> C + B + D = <strong>1,3 M€</strong>. Quedan 700k€ para fase parcial de diques. Esta combinación prioriza protección de los más vulnerables manteniendo buena eficiencia global.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-widget" id="quiz-9">
+            <h4>🧠 Autoevaluación</h4>
+            <div class="quiz-question">¿Qué indica un VAN positivo en un análisis coste-beneficio?</div>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>El proyecto es inviable</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true)"><div class="radio"></div>La inversión es viable (beneficios superan costes)</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>La tasa de descuento es demasiado alta</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)"><div class="radio"></div>Los costes indirectos superan a los directos</div>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">Medidas Preventivas para la Reducción del Riesgo</div>
+        <div class="footer-author">Realizado por V. López (<a href="https://sanidadedtech.es/" target="_blank" rel="noopener" style="color: var(--orange-400); text-decoration: none;">@sanidadedtech</a>)</div>
+        <div class="footer-divider"></div>
+        <div class="footer-copy">T.S. en Coordinación en Emergencias y Protección Civil · Recurso Didáctico · 2025</div>
+    </div>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // ===== SCROLL PROGRESS =====
+    const progressBar = document.getElementById('progressBar');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        progressBar.style.width = scrollPercent + '%';
+
+        // Back to top
+        if (scrollTop > 600) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+
+        // Active nav
+        updateActiveNav();
+    });
+
+    // ===== ACTIVE NAV =====
+    function updateActiveNav() {
+        const sections = document.querySelectorAll('.section');
+        const navBtns = document.querySelectorAll('.nav-btn');
+        let current = 0;
+        sections.forEach((section, i) => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= 200) current = i;
+        });
+        navBtns.forEach(btn => btn.classList.remove('active'));
+        if (navBtns[current]) navBtns[current].classList.add('active');
+    }
+
+    // ===== SCROLL TO SECTION =====
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            const navHeight = document.querySelector('.nav-container').offsetHeight + 10;
+            const top = el.getBoundingClientRect().top + window.scrollY - navHeight;
+            window.scrollTo({ top, behavior: 'smooth' });
+        }
+    }
+
+    // ===== ACCORDION =====
+    function toggleAccordion(trigger) {
+        const item = trigger.parentElement;
+        const body = item.querySelector('.accordion-body');
+        const isOpen = item.classList.contains('open');
+
+        if (isOpen) {
+            body.style.maxHeight = '0';
+            item.classList.remove('open');
+        } else {
+            body.style.maxHeight = body.scrollHeight + 'px';
+            item.classList.add('open');
+        }
+    }
+
+    // ===== SOLUTION TOGGLE =====
+    function toggleSolution(btn) {
+        const content = btn.nextElementSibling;
+        content.classList.toggle('open');
+        btn.textContent = content.classList.contains('open') ? '🙈 Ocultar solución' : '👁️ Ver solución';
+    }
+
+    // ===== TABS =====
+    function switchTab(btn, panelId) {
+        const container = btn.closest('.tabs-container');
+        container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(panelId).classList.add('active');
+    }
+
+    // ===== QUIZ =====
+    function checkQuiz(option, isCorrect) {
+        const widget = option.closest('.quiz-widget');
+        const options = widget.querySelectorAll('.quiz-option');
+        const feedback = widget.querySelector('.quiz-feedback');
+
+        // Prevent re-answering
+        if (widget.dataset.answered === 'true') return;
+        widget.dataset.answered = 'true';
+
+        options.forEach(opt => {
+            opt.style.pointerEvents = 'none';
+        });
+
+        option.classList.add('selected');
+
+        if (isCorrect) {
+            option.classList.add('correct');
+            feedback.textContent = '✅ ¡Correcto! Muy bien.';
+            feedback.className = 'quiz-feedback show correct-fb';
+        } else {
+            option.classList.add('incorrect');
+            // Highlight correct one
+            options.forEach(opt => {
+                if (opt.onclick && opt.onclick.toString().includes('true')) {
+                    // workaround
+                }
+            });
+            feedback.textContent = '❌ Incorrecto. Revisa el contenido de esta sección.';
+            feedback.className = 'quiz-feedback show incorrect-fb';
+            // Show correct one
+            options.forEach(opt => {
+                const attrs = opt.getAttribute('onclick');
+                if (attrs && attrs.includes('true')) {
+                    opt.classList.add('correct');
+                }
+            });
+        }
+    }
+
+    // ===== SCROLL REVEAL =====
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Initial check
+    updateActiveNav();
+</script>
+</body>
+</html>
